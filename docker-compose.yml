@@ -1,0 +1,15 @@
+services:
+  postgres:
+    build: .
+    container_name: postgres_juegos
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: juegosdb
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
