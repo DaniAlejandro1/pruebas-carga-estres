@@ -1,15 +1,61 @@
+version: '3.8'
+
 services:
   postgres:
-    build: .
+    build: 
+      context: .
+      dockerfile: Dockerfile_postgres
     container_name: postgres_juegos
     ports:
       - "5432:5432"
     environment:
       POSTGRES_DB: juegosdb
       POSTGRES_USER: admin
-      POSTGRES_PASSWORD: admin123
+      POSTGRES_PASSWORD: pisaconpina
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d juegosdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
 
+  api:
+    build: .
+    container_name: fastapi_api
+    ports:
+      - "8000:8000"
+    environment:
+      DB_PASSWORD: pisaconpina
+      DATABASE_URL: postgresql://admin:pisaconpina@postgres:5432/juegosdb
+    depends_on:
+      postgres:
+        condition: service_healthy
+ 
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus_server
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+    depends_on:
+      - api
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: prom_pass
+      
 volumes:
   postgres_data:

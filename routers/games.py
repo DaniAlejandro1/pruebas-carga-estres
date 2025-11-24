@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
+
 from database import SessionLocal
 from models import Juego
 from schemas import JuegoCreate, JuegoUpdate, JuegoResponse
@@ -33,7 +34,7 @@ def get_game_by_id(id: int, db: Session = Depends(get_db)):
 
 
 # /games [POST]
-@router.post("/", response_model=JuegoResponse)
+@router.post("/", response_model=JuegoResponse, status_code=201)
 def create_game(game: JuegoCreate, db: Session = Depends(get_db)):
     new_game = Juego(**game.dict())
     db.add(new_game)

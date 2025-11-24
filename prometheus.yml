@@ -1,0 +1,13 @@
+global:
+  scrape_interval: 5s
+
+
+remote_write:
+  - url: http://localhost:9090/api/v1/write
+
+
+scrape_configs:
+  - job_name: 'fastapi_ufro'
+    static_configs:
+      - targets: ['api:8000'] 
+    metrics_path: /metrics
