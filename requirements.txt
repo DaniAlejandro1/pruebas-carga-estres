@@ -22,7 +22,7 @@ MarkupSafe==3.0.3
 mdurl==0.1.2
 prometheus-fastapi-instrumentator==7.1.0
 prometheus_client==0.23.1
-psycopg2==2.9.11
+psycopg2-binary==2.9.11
 pydantic==2.12.4
 pydantic_core==2.41.5
 Pygments==2.19.2
